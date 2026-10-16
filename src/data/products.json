@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cons-01",
+    "category": "console",
+    "name": "Nintendo Switch OLED Blanca",
+    "price": 349.99,
+    "description": "Consola híbrida con pantalla OLED de 7 pulgadas, base con puerto LAN y 64 GB de almacenamiento interno ampliables.",
+    "imageKey": "console-switch",
+    "stock": 12,
+    "brand": "Nintendo",
+    "storage": "64 GB",
+    "color": "Blanco",
+    "warrantyYears": 3
+  },
+  {
+    "id": "cons-02",
+    "category": "console",
+    "name": "PlayStation 5 Slim Edición Digital",
+    "price": 449.99,
+    "description": "Consola de nueva generación con SSD ultrarrápido de 1 TB, trazado de rayos y mandos DualSense con retroalimentación háptica.",
+    "imageKey": "console-ps5",
+    "stock": 7,
+    "brand": "Sony",
+    "storage": "1 TB SSD",
+    "color": "Blanco Glaciar",
+    "warrantyYears": 3
+  },
+
+  {
+    "id": "game-01",
+    "category": "game",
+    "name": "The Legend of Zelda: Tears of the Kingdom",
+    "price": 59.99,
+    "description": "Aventura de acción en mundo abierto sobre los cielos y la superficie de Hyrule con nuevas habilidades de construcción y exploración.",
+    "imageKey": "game-zelda",
+    "stock": 20,
+    "platform": "Nintendo Switch",
+    "genre": "Aventura / Acción",
+    "pegi": 12,
+    "releaseYear": 2023
+  },
+  {
+    "id": "game-02",
+    "category": "game",
+    "name": "Cyberpunk 2077: Ultimate Edition",
+    "price": 49.99,
+    "description": "RPG de acción futurista ambientado en Night City que incluye el juego base y la expansión de espionaje Phantom Liberty.",
+    "imageKey": "game-cyberpunk",
+    "stock": 15,
+    "platform": "PS5 / Xbox Series X",
+    "genre": "RPG / Ciencia Ficción",
+    "pegi": 18,
+    "releaseYear": 2023
+  },
+  {
+    "id": "game-03",
+    "category": "game",
+    "name": "Elden Ring",
+    "price": 44.99,
+    "description": "Juego de rol y acción en un vasto mundo de fantasía oscura diseñado con libertad de exploración y combates exigentes.",
+    "imageKey": "game-elden",
+    "stock": 18,
+    "platform": "PS5 / PS4 / Xbox",
+    "genre": "Action RPG",
+    "pegi": 16,
+    "releaseYear": 2022
+  },
+  {
+    "id": "game-04",
+    "category": "game",
+    "name": "Super Mario Bros. Wonder",
+    "price": 54.99,
+    "description": "Plataformas clásico renovado con las Flores Maravilla que alteran el escenario y modo multijugador local hasta 4 jugadores.",
+    "imageKey": "game-mario",
+    "stock": 25,
+    "platform": "Nintendo Switch",
+    "genre": "Plataformas",
+    "pegi": 3,
+    "releaseYear": 2023
+  },
+  {
+    "id": "game-05",
+    "category": "game",
+    "name": "God of War Ragnarök",
+    "price": 39.99,
+    "description": "Kratos y Atreus recorren los nueve reinos nórdicos antes de la llegada del Ragnarök en una historia cinematográfica de acción.",
+    "imageKey": "game-godofwar",
+    "stock": 14,
+    "platform": "PS5 / PS4",
+    "genre": "Acción / Mitología",
+    "pegi": 18,
+    "releaseYear": 2022
+  },
+  {
+    "id": "game-06",
+    "category": "game",
+    "name": "Metroid Prime Remastered",
+    "price": 39.99,
+    "description": "Remasterización en alta definición de la aventura en primera persona de Samus Aran en el planeta Tallon IV.",
+    "imageKey": "game-metroid",
+    "stock": 9,
+    "platform": "Nintendo Switch",
+    "genre": "Aventura / Shooter",
+    "pegi": 7,
+    "releaseYear": 2023
+  }
+]
