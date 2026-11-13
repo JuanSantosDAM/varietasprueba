@@ -199,3 +199,131 @@ return (
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+    paddingHorizontal: 14,
+    paddingTop: 12,
+  },
+  searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  input: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 14,
+    color: '#0F172A',
+  },
+  searchBtn: {
+    backgroundColor: '#3B49DF',
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    borderRadius: 10,
+  },
+  searchBtnText: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+    fontSize: 14,
+  },
+  clearBtn: {
+    backgroundColor: '#E2E8F0',
+    paddingHorizontal: 10,
+    paddingVertical: 11,
+    borderRadius: 10,
+  },
+  clearBtnText: {
+    color: '#334155',
+    fontWeight: '600',
+    fontSize: 13,
+  },
+  summaryText: {
+    fontSize: 12,
+    color: '#475569',
+    marginTop: 10,
+    marginBottom: 6,
+  },
+  paginationBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginVertical: 8,
+    gap: 6,
+  },
+  pageNumbers: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  pageArrow: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  pageArrowText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#1E293B',
+  },
+  pageBtn: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    minWidth: 32,
+    alignItems: 'center',
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  pageBtnActive: {
+    backgroundColor: '#3B49DF',
+    borderColor: '#3B49DF',
+  },
+  pageBtnText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#1E293B',
+  },
+  pageBtnTextActive: {
+    color: '#FFFFFF',
+  },
+  disabledBtn: {
+    opacity: 0.4,
+  },
+  loadingBox: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+  },
+  loadingText: {
+    fontSize: 14,
+    color: '#475569',
+  },
+  listContent: {
+    paddingBottom: 20,
+  },
+  emptyBox: {
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1E293B',
+  },
+  emptySubtitle: {
+    fontSize: 13,
+    color: '#64748B',
+    marginTop: 4,
+  },
+});
