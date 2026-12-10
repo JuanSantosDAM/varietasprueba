@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { Product } from '../types/product';
 
-// Mapa centralizado de imágenes locales para productos y carrito
+// Mapa centralizado de imágenes locales para productos, detalle y carrito
 export const PRODUCT_IMAGES: Record<string, ImageSourcePropType> = {
   'console-switch': require('../../assets/images/console-switch.png'),
   'console-ps5': require('../../assets/images/console-ps5.png'),

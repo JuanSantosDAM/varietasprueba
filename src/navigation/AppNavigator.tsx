@@ -2,6 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 import { useCart } from '../context/CartContext';
 import { Product } from '../types/product';
 import { ProductsScreen } from '../screens/ProductsScreen';
@@ -41,18 +42,36 @@ function ProductsStackNavigator() {
   );
 }
 
-// Navegador raíz con pestañas inferiores
+// Navegador raíz con pestañas inferiores e iconos
 export function AppNavigator() {
   const { totalItems } = useCart();
 
   return (
     <NavigationContainer>
       <Tab.Navigator
-        screenOptions={{
+        screenOptions={({ route }) => ({
           headerShown: false,
           tabBarActiveTintColor: '#4338CA',
           tabBarInactiveTintColor: '#6B7280',
-        }}
+          tabBarIcon: ({ color, size, focused }) => {
+            if (route.name === 'ProductsTab') {
+              return (
+                <Ionicons
+                  name={focused ? 'game-controller' : 'game-controller-outline'}
+                  size={size}
+                  color={color}
+                />
+              );
+            }
+            return (
+              <Ionicons
+                name={focused ? 'cart' : 'cart-outline'}
+                size={size}
+                color={color}
+              />
+            );
+          },
+        })}
       >
         <Tab.Screen
           name="ProductsTab"
