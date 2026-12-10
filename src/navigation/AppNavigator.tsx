@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useCart } from '../context/CartContext';
 import { Product } from '../types/product';
@@ -20,7 +20,7 @@ export type RootTabParamList = {
   CartTab: undefined;
 };
 
-const ProductsStack = createNativeStackNavigator<ProductsStackParamList>();
+const ProductsStack = createStackNavigator<ProductsStackParamList>();
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
 // Stack interno de la pestaña de productos

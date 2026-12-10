@@ -8,13 +8,13 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { StackScreenProps } from '@react-navigation/stack';
 import rawProducts from '../data/products.json';
 import { Product } from '../types/product';
 import { ProductCard } from '../components/ProductCard';
 import { ProductsStackParamList } from '../navigation/AppNavigator';
 
-type Props = NativeStackScreenProps<ProductsStackParamList, 'ProductsList'>;
+type Props = StackScreenProps<ProductsStackParamList, 'ProductsList'>;
 
 const PAGE_SIZE = 4;
 
@@ -67,7 +67,7 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, [appliedQuery]);
 
-// Calcula total de páginas y recorta los productos de la página activa
+  // Calcula total de páginas y recorta los productos de la página activa
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
 
@@ -132,7 +132,8 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
       </View>
     );
   };
-return (
+
+  return (
     <View style={styles.container}>
       {/* Campo de búsqueda y botón de consulta */}
       <View style={styles.searchBox}>

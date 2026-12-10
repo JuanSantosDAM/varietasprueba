@@ -7,12 +7,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { StackScreenProps } from '@react-navigation/stack';
 import { ProductsStackParamList } from '../navigation/AppNavigator';
 import { PRODUCT_IMAGES } from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
 
-type Props = NativeStackScreenProps<ProductsStackParamList, 'ProductDetail'>;
+type Props = StackScreenProps<ProductsStackParamList, 'ProductDetail'>;
 
 export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
   const { product } = route.params;
@@ -92,96 +92,98 @@ export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
       </TouchableOpacity>
     </ScrollView>
   );
-};const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#F8FAFC',
-    },
-    content: {
-      padding: 16,
-      paddingBottom: 32,
-    },
-    image: {
-      width: '100%',
-      height: 230,
-      borderRadius: 14,
-      backgroundColor: '#E2E8F0',
-    },
-    headerRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginTop: 14,
-    },
-    categoryTag: {
-      fontSize: 12,
-      fontWeight: '700',
-      color: '#3B49DF',
-      backgroundColor: '#ECEEFE',
-      paddingHorizontal: 10,
-      paddingVertical: 4,
-      borderRadius: 8,
-    },
-    price: {
-      fontSize: 22,
-      fontWeight: '800',
-      color: '#0F766E',
-    },
-    title: {
-      fontSize: 21,
-      fontWeight: '800',
-      color: '#0F172A',
-      marginTop: 8,
-    },
-    description: {
-      fontSize: 15,
-      lineHeight: 22,
-      color: '#334155',
-      marginTop: 8,
-    },
-    specsCard: {
-      backgroundColor: '#FFFFFF',
-      borderRadius: 12,
-      padding: 14,
-      marginTop: 18,
-      borderWidth: 1,
-      borderColor: '#E2E8F0',
-    },
-    specsTitle: {
-      fontSize: 15,
-      fontWeight: '700',
-      color: '#0F172A',
-      marginBottom: 10,
-    },
-    specRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      paddingVertical: 7,
-      borderBottomWidth: 1,
-      borderBottomColor: '#F1F5F9',
-    },
-    specLabel: {
-      fontSize: 14,
-      color: '#64748B',
-    },
-    specValue: {
-      fontSize: 14,
-      fontWeight: '600',
-      color: '#0F172A',
-    },
-    addButton: {
-      backgroundColor: '#3B49DF',
-      paddingVertical: 15,
-      borderRadius: 12,
-      alignItems: 'center',
-      marginTop: 22,
-    },
-    addButtonText: {
-      color: '#FFFFFF',
-      fontSize: 16,
-      fontWeight: '700',
-    },
-    disabledButton: {
-      backgroundColor: '#94A3B8',
-    },
-  });
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+  },
+  content: {
+    padding: 16,
+    paddingBottom: 32,
+  },
+  image: {
+    width: '100%',
+    height: 230,
+    borderRadius: 14,
+    backgroundColor: '#E2E8F0',
+  },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 14,
+  },
+  categoryTag: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#3B49DF',
+    backgroundColor: '#ECEEFE',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  price: {
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#0F766E',
+  },
+  title: {
+    fontSize: 21,
+    fontWeight: '800',
+    color: '#0F172A',
+    marginTop: 8,
+  },
+  description: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: '#334155',
+    marginTop: 8,
+  },
+  specsCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 14,
+    marginTop: 18,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  specsTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 10,
+  },
+  specRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 7,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+  },
+  specLabel: {
+    fontSize: 14,
+    color: '#64748B',
+  },
+  specValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#0F172A',
+  },
+  addButton: {
+    backgroundColor: '#3B49DF',
+    paddingVertical: 15,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 22,
+  },
+  addButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  disabledButton: {
+    backgroundColor: '#94A3B8',
+  },
+});
