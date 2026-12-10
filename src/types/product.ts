@@ -1,34 +1,18 @@
-productts
-
-// Categorías soportadas en la tienda
+// Categorías permitidas en la tienda
 export type ProductCategory = 'console' | 'game';
 
-// Claves válidas de imágenes locales en assets/images
-export type ImageKey =
-  | 'console-switch'
-  | 'console-ps5'
-  | 'game-zelda'
-  | 'game-cyberpunk'
-  | 'game-elden'
-  | 'game-mario'
-  | 'game-godofwar'
-  | 'game-metroid';
-
-
-
-
-// Campos comunes a todos los productos
-interface BaseProduct {
+// Campos comunes que tienen todos los productos (consolas y juegos)
+export interface BaseProduct {
   id: string;
-  category: ProductCategory;
   name: string;
+  category: ProductCategory;
   price: number;
   description: string;
-  imageKey: ImageKey;
+  imageKey: string; // Clave que se enlaza con el require() de la imagen local en ProductCard
   stock: number;
 }
 
-// Campos específicos de una consola
+// Producto específico de tipo consola (amplía BaseProduct)
 export interface ConsoleProduct extends BaseProduct {
   category: 'console';
   brand: string;
@@ -37,22 +21,19 @@ export interface ConsoleProduct extends BaseProduct {
   warrantyYears: number;
 }
 
-
-// Campos específicos de un videojuego
-
+// Producto específico de tipo videojuego (amplía BaseProduct)
 export interface GameProduct extends BaseProduct {
   category: 'game';
   platform: string;
   genre: string;
-  pegi: number;
+  pegi: string;
   releaseYear: number;
 }
 
-// Unión discriminada de producto
+// Unión discriminada: un Product siempre es o una consola o un juego
 export type Product = ConsoleProduct | GameProduct;
 
-
-// Elemento almacenado dentro del carrito
+// Elemento almacenado dentro del carrito: un producto más su cantidad
 export interface CartItem {
   product: Product;
   quantity: number;
