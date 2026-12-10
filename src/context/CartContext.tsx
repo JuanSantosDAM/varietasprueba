@@ -18,7 +18,6 @@ const CartContext = createContext<CartContextValue | undefined>(undefined);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 
-  // Añade un producto o suma cantidad si ya estaba en el carrito
   const addToCart = (product: Product, quantity = 1) => {
     if (quantity <= 0) return;
 
@@ -36,7 +35,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  // Incrementa en 1 la unidad de un producto del carrito
   const incrementQuantity = (productId: string) => {
     setItems((prev) =>
       prev.map((item) =>
@@ -47,7 +45,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  // Decrementa en 1 la unidad; si llega a 0, elimina el producto del carrito
   const decrementQuantity = (productId: string) => {
     setItems((prev) =>
       prev
@@ -60,7 +57,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  // Pide confirmación antes de eliminar un producto concreto del carrito
   const removeItemWithConfirm = (productId: string, productName: string) => {
     confirmAction({
       title: 'Eliminar producto',
@@ -74,7 +70,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  // Pide confirmación antes de vaciar todo el carrito
   const clearCartWithConfirm = () => {
     if (items.length === 0) return;
 
@@ -90,13 +85,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  // Suma total de unidades en el carrito
   const totalItems = useMemo(
     () => items.reduce((acc, item) => acc + item.quantity, 0),
     [items]
   );
 
-  // Importe total acumulado del carrito
   const totalPrice = useMemo(
     () => items.reduce((acc, item) => acc + item.product.price * item.quantity, 0),
     [items]
@@ -119,7 +112,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
-// Hook para consumir el contexto del carrito con validación de proveedor
 export function useCart(): CartContextValue {
   const ctx = useContext(CartContext);
   if (!ctx) {

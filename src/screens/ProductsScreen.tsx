@@ -18,7 +18,6 @@ type Props = StackScreenProps<ProductsStackParamList, 'ProductsList'>;
 
 const PAGE_SIZE = 4;
 
-// Simula una consulta asíncrona a la base de datos JSON filtrando por nombre o descripción
 async function fetchProductsByQuery(searchQuery: string): Promise<Product[]> {
   const allProducts = rawProducts as Product[];
   const normalized = searchQuery.trim().toLowerCase();
@@ -45,7 +44,6 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
   const [isSearching, setIsSearching] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Lanza la consulta a los datos cada vez que se confirma una búsqueda
   useEffect(() => {
     let isMounted = true;
     setIsSearching(true);
@@ -67,7 +65,6 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, [appliedQuery]);
 
-  // Calcula total de páginas y recorta los productos de la página activa
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
 
@@ -76,20 +73,17 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
     return filteredProducts.slice(start, start + PAGE_SIZE);
   }, [filteredProducts, safePage]);
 
-  // Dispara la consulta al pulsar el botón "Buscar"
   const handleSearch = () => {
     setAppliedQuery(inputText);
     setCurrentPage(1);
   };
 
-  // Restablece el buscador y vuelve a mostrar todos los productos
   const handleClearSearch = () => {
     setInputText('');
     setAppliedQuery('');
     setCurrentPage(1);
   };
 
-  // Renderiza los enlaces de paginación (usados arriba y abajo del listado)
   const renderPaginationBar = () => {
     if (filteredProducts.length === 0) return null;
 
@@ -135,7 +129,6 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      {/* Campo de búsqueda y botón de consulta */}
       <View style={styles.searchBox}>
         <TextInput
           style={styles.input}
@@ -160,14 +153,12 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
         )}
       </View>
 
-      {/* Indicador de resultados y paginación superior */}
       <Text style={styles.summaryText}>
         {filteredProducts.length} resultado(s)
         {appliedQuery ? ` para "${appliedQuery}"` : ''} · Página {safePage} de {totalPages}
       </Text>
       {renderPaginationBar()}
 
-      {/* Listado paginado de productos o spinner durante la consulta */}
       {isSearching ? (
         <View style={styles.loadingBox}>
           <ActivityIndicator size="large" color="#3B49DF" />

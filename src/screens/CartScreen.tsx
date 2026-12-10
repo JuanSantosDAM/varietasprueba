@@ -63,7 +63,9 @@ export const CartScreen: React.FC = () => {
 
                   <TouchableOpacity
                     style={styles.deleteBtn}
-                    onPress={() => removeItemWithConfirm(item.product)}
+                    onPress={() =>
+                      removeItemWithConfirm(item.product.id, item.product.name)
+                    }
                   >
                     <Text style={styles.deleteBtnText}>Eliminar</Text>
                   </TouchableOpacity>

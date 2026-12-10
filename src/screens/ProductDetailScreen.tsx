@@ -19,14 +19,12 @@ export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
   const { addToCart } = useCart();
   const [addedFeedback, setAddedFeedback] = useState(false);
 
-  // Añade el producto al carrito y muestra confirmación visual temporal
   const handleAdd = () => {
     addToCart(product);
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1500);
   };
 
-  // Genera las especificaciones según si el producto es consola o videojuego
   const specRows: Array<{ label: string; value: string }> =
     product.category === 'console'
       ? [
@@ -46,14 +44,12 @@ export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Imagen principal */}
       <Image
         source={PRODUCT_IMAGES[product.imageKey]}
         style={styles.image}
         resizeMode="cover"
       />
 
-      {/* Etiqueta de categoría y precio */}
       <View style={styles.headerRow}>
         <Text style={styles.categoryTag}>
           {product.category === 'console' ? 'CONSOLA' : 'VIDEOJUEGO'}
@@ -61,11 +57,9 @@ export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
         <Text style={styles.price}>{product.price.toFixed(2)} €</Text>
       </View>
 
-      {/* Título y descripción completa */}
       <Text style={styles.title}>{product.name}</Text>
       <Text style={styles.description}>{product.description}</Text>
 
-      {/* Ficha técnica específica del producto */}
       <View style={styles.specsCard}>
         <Text style={styles.specsTitle}>Especificaciones del producto</Text>
         {specRows.map((row) => (
@@ -76,7 +70,6 @@ export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
         ))}
       </View>
 
-      {/* Botón para añadir al carrito */}
       <TouchableOpacity
         style={[styles.addButton, product.stock <= 0 && styles.disabledButton]}
         disabled={product.stock <= 0}
