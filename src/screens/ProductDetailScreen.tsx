@@ -14,17 +14,20 @@ import { useCart } from '../context/CartContext';
 
 type Props = StackScreenProps<ProductsStackParamList, 'ProductDetail'>;
 
+// Pantalla con la ficha completa del producto seleccionado
 export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
   const { product } = route.params;
   const { addToCart } = useCart();
   const [addedFeedback, setAddedFeedback] = useState(false);
 
+  // Añade el producto al carrito y muestra confirmación visual durante 1,5 segundos
   const handleAdd = () => {
     addToCart(product);
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1500);
   };
 
+  // Especificaciones dinámicas según la categoría (unión discriminada Product)
   const specRows: Array<{ label: string; value: string }> =
     product.category === 'console'
       ? [
@@ -70,6 +73,7 @@ export const ProductDetailScreen: React.FC<Props> = ({ route }) => {
         ))}
       </View>
 
+      {/* Botón de añadir deshabilitado si no queda stock */}
       <TouchableOpacity
         style={[styles.addButton, product.stock <= 0 && styles.disabledButton]}
         disabled={product.stock <= 0}

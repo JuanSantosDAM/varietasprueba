@@ -44,12 +44,14 @@ function ProductsStackNavigator() {
 
 // Navegador raíz con pestañas inferiores e iconos
 export function AppNavigator() {
+  // Leemos el total de unidades para actualizar dinámicamente el título de la pestaña Carrito
   const { totalItems } = useCart();
 
   return (
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
+          // Ocultamos la cabecera del Tab en Productos porque ya la gestiona su Stack interno
           headerShown: false,
           tabBarActiveTintColor: '#4338CA',
           tabBarInactiveTintColor: '#6B7280',

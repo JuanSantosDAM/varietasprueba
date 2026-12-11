@@ -16,12 +16,15 @@ import { ProductsStackParamList } from '../navigation/AppNavigator';
 
 type Props = StackScreenProps<ProductsStackParamList, 'ProductsList'>;
 
+// Número de productos mostrados por cada página del catálogo
 const PAGE_SIZE = 4;
 
+// Simula una búsqueda asíncrona en el catálogo filtrando por nombre o descripción
 async function fetchProductsByQuery(searchQuery: string): Promise<Product[]> {
   const allProducts = rawProducts as Product[];
   const normalized = searchQuery.trim().toLowerCase();
 
+  // Pequeña pausa artificial para simular latencia de red y mostrar el indicador de carga
   await new Promise<void>((resolve) => setTimeout(resolve, 120));
 
   if (!normalized) {
@@ -35,7 +38,9 @@ async function fetchProductsByQuery(searchQuery: string): Promise<Product[]> {
   );
 }
 
+// Pantalla principal del catálogo con buscador, paginación y listado de productos
 export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
+  // inputText guarda lo que escribe el usuario; appliedQuery es el término ya confirmado al buscar
   const [inputText, setInputText] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState<Product[]>(
@@ -44,6 +49,7 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
   const [isSearching, setIsSearching] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
+  // Ejecuta la búsqueda cada vez que cambia el filtro aplicado
   useEffect(() => {
     let isMounted = true;
     setIsSearching(true);
@@ -60,11 +66,13 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
         }
       });
 
+    // Evita actualizar el estado si la pantalla se desmonta antes de terminar
     return () => {
       isMounted = false;
     };
   }, [appliedQuery]);
 
+  // Cálculo de páginas totales y recorte de los productos visibles en la página actual
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
 
@@ -73,17 +81,20 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
     return filteredProducts.slice(start, start + PAGE_SIZE);
   }, [filteredProducts, safePage]);
 
+  // Aplica la búsqueda y vuelve siempre a la página 1
   const handleSearch = () => {
     setAppliedQuery(inputText);
     setCurrentPage(1);
   };
 
+  // Restablece el buscador y muestra de nuevo todo el catálogo
   const handleClearSearch = () => {
     setInputText('');
     setAppliedQuery('');
     setCurrentPage(1);
   };
 
+  // Barra reutilizable de paginación (se muestra arriba y al pie del listado)
   const renderPaginationBar = () => {
     if (filteredProducts.length === 0) return null;
 
@@ -129,6 +140,7 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
+      {/* Barra de búsqueda con botón de buscar y botón condicional de limpiar */}
       <View style={styles.searchBox}>
         <TextInput
           style={styles.input}
@@ -159,6 +171,7 @@ export const ProductsScreen: React.FC<Props> = ({ navigation }) => {
       </Text>
       {renderPaginationBar()}
 
+      {/* Muestra indicador de carga mientras busca o el listado paginado de tarjetas */}
       {isSearching ? (
         <View style={styles.loadingBox}>
           <ActivityIndicator size="large" color="#3B49DF" />

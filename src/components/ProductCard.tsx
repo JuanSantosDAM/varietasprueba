@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Product } from '../types/product';
 
+// Mapa estático de imágenes locales: React Native exige rutas fijas en require() para empaquetarlas
 export const PRODUCT_IMAGES: Record<string, ImageSourcePropType> = {
   'console-switch': require('../../assets/images/console-switch.png'),
   'console-ps5': require('../../assets/images/console-ps5.png'),
@@ -25,6 +26,7 @@ interface ProductCardProps {
   onPress: (product: Product) => void;
 }
 
+// Tarjeta reutilizable que muestra un resumen del producto en el catálogo
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) => {
   const imageSource = PRODUCT_IMAGES[product.imageKey];
 
@@ -38,6 +40,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) =>
         <Image source={imageSource} style={styles.image} resizeMode="cover" />
       )}
 
+      {/* Información principal: categoría, nombre, descripción breve y precio */}
       <View style={styles.info}>
         <Text style={styles.category}>
           {product.category === 'console' ? 'CONSOLA' : 'VIDEOJUEGO'}
